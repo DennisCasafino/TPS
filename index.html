@@ -3,130 +3,325 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TPS Lab Dashboard | My Repository</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://tailwindcss.com"></script>
-    <!-- Google Fonts per un look più tech -->
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <title>I Miei Progetti | GitHub Portfolio</title>
     <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
-        .code-font { font-family: 'JetBrains Mono', monospace; }
+        /* Palette Colori: Rosso Rubino, Nero Antracite, Grigio Grafite e Bianco Ghiaccio */
+        :root {
+            --bg-main: #0b0d10;
+            --bg-card: #15181e;
+            --bg-card-hover: #1c2028;
+            --accent-red: #e63946;
+            --accent-red-glow: rgba(230, 57, 70, 0.35);
+            --accent-amber: #f4a261;
+            --text-main: #f1faee;
+            --text-muted: #9aa5b1;
+            --border-color: #262b36;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: radial-gradient(circle at top right, rgba(230, 57, 70, 0.12), transparent 40%),
+                              radial-gradient(circle at bottom left, rgba(244, 162, 97, 0.06), transparent 40%);
+        }
+
+        /* Intestazione Hero */
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(230, 57, 70, 0.15);
+            color: var(--accent-red);
+            border: 1px solid var(--accent-red);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 10px;
+        }
+
+        header h1 span {
+            color: var(--accent-red);
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 25px;
+        }
+
+        .btn-github-profile {
+            display: inline-block;
+            background-color: var(--accent-red);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 26px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px var(--accent-red-glow);
+        }
+
+        .btn-github-profile:hover {
+            background-color: #d62828;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 22px var(--accent-red-glow);
+        }
+
+        /* Contenitore Principale e Barra di Ricerca */
+        main {
+            max-width: 1150px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 40px 20px;
+            flex: 1;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 260px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 18px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-main);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--accent-red);
+        }
+
+        .repo-count {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .repo-count b {
+            color: var(--accent-red);
+        }
+
+        /* Griglia delle Repository */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-top: 3px solid transparent;
+            border-radius: 12px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            background-color: var(--bg-card-hover);
+            border-color: #363d4d;
+            border-top-color: var(--accent-red);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+            word-break: break-word;
+        }
+
+        .lang-tag {
+            background-color: rgba(244, 162, 97, 0.15);
+            color: var(--accent-amber);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        .card-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .card-footer {
+            display: flex;
+            gap: 10px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .btn {
+            flex: 1;
+            text-align: center;
+            text-decoration: none;
+            padding: 9px 12px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-code {
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+        }
+
+        .btn-code:hover {
+            border-color: var(--accent-red);
+            color: var(--accent-red);
+        }
+
+        .btn-live {
+            background-color: var(--accent-red);
+            color: #ffffff;
+        }
+
+        .btn-live:hover {
+            background-color: #c1121f;
+        }
+
+        /* Stato di caricamento ed errore */
+        .status-msg {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 50px;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+        }
     </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col selection:bg-cyan-500 selection:text-slate-900">
+<body>
 
-    <!-- Background Glow Decors -->
-    <div class="absolute top-0 left-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-[120px] pointer-events-none"></div>
-    <div class="absolute top-1/3 right-1/4 w-96 h-96 bg-cyan-600/10 rounded-full blur-[120px] pointer-events-none"></div>
-
-    <!-- Header / Navbar -->
-    <header class="sticky top-0 z-50 backdrop-blur-md bg-slate-950/70 border-b border-slate-800/80 transition-all duration-300">
-        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <div class="flex items-center space-x-3">
-                <div class="w-3 h-3 rounded-full bg-cyan-400 animate-pulse"></div>
-                <span class="code-font text-sm font-bold tracking-wider uppercase text-cyan-400">TPS://LAB_REPOSITORY</span>
-            </div>
-            <!-- INSERISCI QUI IL LINK AL TUO PROFILO/REPO GITHUB -->
-            <a href="https://github.com" target="_blank" class="inline-flex items-center space-x-2 bg-slate-900 hover:bg-slate-800 text-slate-200 px-4 py-2 rounded-xl text-sm font-semibold border border-slate-800 transition duration-300 shadow-lg shadow-black/20 group">
-                <span>GitHub Profile</span>
-                <span class="group-hover:translate-x-1 transition-transform duration-200">&rarr;</span>
-            </a>
-        </div>
+    <header>
+        <div class="badge">Developer Hub</div>
+        <h1>Le Mie <span>Repository</span></h1>
+        <p>Esplora tutti i miei progetti, gli esercizi di programmazione e le applicazioni web pubblicate su GitHub.</p>
+        <a id="profileLink" href="#" target="_blank" class="btn-github-profile">Vai al Profilo GitHub &rarr;</a>
     </header>
 
-    <!-- Main Content -->
-    <main class="container mx-auto px-6 py-16 flex-grow max-w-5xl relative z-10">
-        
-        <!-- Hero Section Personalizzata -->
-        <div class="mb-16 text-center max-w-2xl mx-auto">
-            <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-200 to-slate-400 mb-4">
-                Tecnologie & Progettazione
-            </h1>
-            <p class="text-slate-400 text-base sm:text-lg mb-6 leading-relaxed">
-                Spazio di archiviazione dedicato alle esercitazioni di laboratorio, protocolli di rete, architetture web e sviluppo codice HTML/CSS.
-            </p>
-            
-            <!-- Mini Stats/Progress Bar (Personalizzabile) -->
-            <div class="bg-slate-900/60 border border-slate-800/60 rounded-2xl p-4 backdrop-blur-sm max-w-md mx-auto">
-                <div class="flex justify-between items-center mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400 code-font">
-                    <span>Completamento Programma</span>
-                    <span class="text-cyan-400">75%</span>
-                </div>
-                <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
-                    <div class="bg-gradient-to-r from-blue-500 to-cyan-400 h-full rounded-full" style="width: 75%"></div>
-                </div>
+    <main>
+        <div class="controls">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Cerca una repository per nome o descrizione...">
             </div>
+            <div class="repo-count">Progetti trovati: <b id="count">0</b></div>
         </div>
 
-        <!-- Griglia degli Esercizi -->
-        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            
-            <!-- Card Esercizio 1 -->
-            <div class="group bg-slate-900/40 border border-slate-800 hover:border-cyan-500/40 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 shadow-xl hover:shadow-cyan-500/5 backdrop-blur-sm flex flex-col justify-between">
-                <div>
-                    <div class="flex justify-between items-start">
-                        <span class="code-font text-xs font-bold text-cyan-400 bg-cyan-500/10 px-2.5 py-1 rounded-md border border-cyan-500/20">LAB_01</span>
-                        <span class="text-xs text-emerald-400 font-medium bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">Concluso</span>
-                    </div>
-                    <h3 class="text-xl font-bold mt-4 text-slate-100 group-hover:text-cyan-300 transition-colors duration-200">Sintassi e Tag Base</h3>
-                    <p class="text-slate-400 text-sm mt-2 leading-relaxed">Studio della struttura DOM primaria, formattazione dei testi, paragrafi, intestazioni e attributi globali.</p>
-                </div>
-                <div class="mt-6 pt-4 border-t border-slate-800/60">
-                    <a href="01-tag-base/index.html" class="inline-flex items-center text-sm font-semibold text-cyan-400 hover:text-cyan-300 transition-colors duration-200 group/link">
-                        <span>Lancia Progetto</span>
-                        <svg class="w-4 h-4 ml-1.5 transform group-hover/link:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Card Esercizio 2 -->
-            <div class="group bg-slate-900/40 border border-slate-800 hover:border-blue-500/40 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 shadow-xl hover:shadow-blue-500/5 backdrop-blur-sm flex flex-col justify-between">
-                <div>
-                    <div class="flex justify-between items-start">
-                        <span class="code-font text-xs font-bold text-blue-400 bg-blue-500/10 px-2.5 py-1 rounded-md border border-blue-500/20">LAB_02</span>
-                        <span class="text-xs text-emerald-400 font-medium bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">Concluso</span>
-                    </div>
-                    <h3 class="text-xl font-bold mt-4 text-slate-100 group-hover:text-blue-300 transition-colors duration-200">Form & Validazione</h3>
-                    <p class="text-slate-400 text-sm mt-2 leading-relaxed">Creazione di form di input complessi con validazione nativa dei campi (email, password, radio button, select).</p>
-                </div>
-                <div class="mt-6 pt-4 border-t border-slate-800/60">
-                    <a href="02-form-validation/index.html" class="inline-flex items-center text-sm font-semibold text-blue-400 hover:text-blue-300 transition-colors duration-200 group/link">
-                        <span>Lancia Progetto</span>
-                        <svg class="w-4 h-4 ml-1.5 transform group-hover/link:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Card Esercizio 3 -->
-            <div class="group bg-slate-900/40 border border-slate-800 hover:border-purple-500/40 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 shadow-xl hover:shadow-purple-500/5 backdrop-blur-sm flex flex-col justify-between">
-                <div>
-                    <div class="flex justify-between items-start">
-                        <span class="code-font text-xs font-bold text-purple-400 bg-purple-500/10 px-2.5 py-1 rounded-md border border-purple-500/20">LAB_03</span>
-                        <span class="text-xs text-amber-400 font-medium bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/20">In Corso</span>
-                    </div>
-                    <h3 class="text-xl font-bold mt-4 text-slate-100 group-hover:text-purple-300 transition-colors duration-200">Layout Multimediale</h3>
-                    <p class="text-slate-400 text-sm mt-2 leading-relaxed">Integrazione di elementi multimediali (audio, video, iframe) e introduzione ai primi fogli di stile CSS.</p>
-                </div>
-                <div class="mt-6 pt-4 border-t border-slate-800/60">
-                    <a href="03-multimedia/index.html" class="inline-flex items-center text-sm font-semibold text-purple-400 hover:text-purple-300 transition-colors duration-200 group/link">
-                        <span>Lancia Progetto</span>
-                        <svg class="w-4 h-4 ml-1.5 transform group-hover/link:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                    </a>
-                </div>
-            </div>
-
+        <div class="grid" id="repoGrid">
+            <div class="status-msg">Caricamento repository da GitHub in corso...</div>
         </div>
     </main>
 
-    <!-- Footer -->
-    <footer class="border-t border-slate-900 bg-slate-950/80 backdrop-blur-sm py-8 text-center text-xs text-slate-500 code-font">
-        <div class="container mx-auto px-6">
-            <p>// Creato con passione per il laboratorio di TPS | &copy; 2026</p>
-        </div>
+    <footer>
+        Realizzato con HTML, CSS &amp; GitHub API
     </footer>
 
-</body>
-</html>
+    <script>
+        // =========================================================================
+        // INSERISCI QUI IL TUO NOME UTENTE GITHUB ESATTO TRA LE VIRGOLETTE:
+        var GITHUB_USERNAME = "IL_TUO_USERNAME_GITHUB";
+        // =========================================================================
 
+        var tutteLeRepo = [];
+        var grid = document.getElementById("repoGrid");
+        var countSpan = document.getElementById("count");
+        var searchInput = document.getElementById("searchInput");
+
+        document.getElementById("profileLink").href = "https://github.com" + GITHUB_USERNAME;
+
+        // Scarica automaticamente tutte le repository pubbliche dall'API di GitHub
+        fetch("https://github.com" + GITHUB_USERNAME + "/repos?sort=updated&per_page=100")
+            .then(function(response) {
+                if (!response.ok) {
+                    throw new Error("Utente non trovato");
+                }
+                return response.json();
+            })
+            .then(function(data) {
+                tutteLeRepo = data;
+                mostraRepo(tutteLeRepo);
+            })
+            .catch(function(error) {
+                grid.innerHTML = '<div class="status-msg">⚠️ Impossibile caricare le repository. Controlla di aver inserito il tuo <b>GITHUB_USERNAME</b> corretto nello script!</div>';
+            });
+
+        function mostraRepo(lista) {
+            grid.innerHTML = "";
+            countSpan.innerText = lista.length;
+
+            if (lista.length === 0) {
+                grid.innerHTML = '<div class="status-msg">Nessuna repository trovata con questo filtro.</div>';
+                return;
+            }
+
+            for (var i = 0; i < lista.length; i++) {
+                var repo = lista[i];
+                var linguaggio = repo.language ? repo.language : "HTML / Codice";
