@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>I Miei Progetti | GitHub Portfolio</title>
+    <title>DennisCasafino | GitHub Portfolio</title>
     <style>
         /* Palette Colori: Rosso Rubino, Nero Antracite, Grigio Grafite e Bianco Ghiaccio */
         :root {
@@ -262,9 +262,9 @@
 
     <header>
         <div class="badge">Developer Hub</div>
-        <h1>Le Mie <span>Repository</span></h1>
-        <p>Esplora tutti i miei progetti, gli esercizi di programmazione e le applicazioni web pubblicate su GitHub.</p>
-        <a id="profileLink" href="#" target="_blank" class="btn-github-profile">Vai al Profilo GitHub &rarr;</a>
+        <h1>Dennis <span>Casafino</span></h1>
+        <p>Esplora tutte le mie repository, gli esercizi scolastici e le applicazioni web pubblicate su GitHub.</p>
+        <a id="profileLink" href="https://github.com" target="_blank" class="btn-github-profile">Vai al Profilo GitHub &rarr;</a>
     </header>
 
     <main>
@@ -281,21 +281,16 @@
     </main>
 
     <footer>
-        Realizzato con HTML, CSS &amp; GitHub API
+        DennisCasafino &bull; GitHub Portfolio
     </footer>
 
     <script>
-        // =========================================================================
-        // INSERISCI QUI IL TUO NOME UTENTE GITHUB ESATTO TRA LE VIRGOLETTE:
-        var GITHUB_USERNAME = "IL_TUO_USERNAME_GITHUB";
-        // =========================================================================
+        var GITHUB_USERNAME = "DennisCasafino";
 
         var tutteLeRepo = [];
         var grid = document.getElementById("repoGrid");
         var countSpan = document.getElementById("count");
         var searchInput = document.getElementById("searchInput");
-
-        document.getElementById("profileLink").href = "https://github.com" + GITHUB_USERNAME;
 
         // Scarica automaticamente tutte le repository pubbliche dall'API di GitHub
         fetch("https://github.com" + GITHUB_USERNAME + "/repos?sort=updated&per_page=100")
@@ -310,7 +305,7 @@
                 mostraRepo(tutteLeRepo);
             })
             .catch(function(error) {
-                grid.innerHTML = '<div class="status-msg">⚠️ Impossibile caricare le repository. Controlla di aver inserito il tuo <b>GITHUB_USERNAME</b> corretto nello script!</div>';
+                grid.innerHTML = '<div class="status-msg">⚠️ Impossibile caricare le repository al momento. Riprova tra qualche secondo!</div>';
             });
 
         function mostraRepo(lista) {
@@ -325,3 +320,25 @@
             for (var i = 0; i < lista.length; i++) {
                 var repo = lista[i];
                 var linguaggio = repo.language ? repo.language : "HTML / Codice";
+                var descrizione = repo.description ? repo.description : "Progetto caricato su GitHub.";
+                var liveUrl = repo.homepage ? repo.homepage : "https://github.io" + repo.name + "/";
+
+                var cardHTML = 
+                    '<div class="card">' +
+                        '<div>' +
+                            '<div class="card-header">' +
+                                '<div class="card-title">' + repo.name + '</div>' +'' + linguaggio + '' +'' +'' + descrizione + '' +'' +'' +'Codice GitHub' +'Apri Sito' +'' +'';grid.innerHTML += cardHTML;
+}
+}
+searchInput.addEventListener("input", function() {
+var testo = searchInput.value.toLowerCase();
+var filtrate = [];
+for (var i = 0; i < tutteLeRepo.length; i++) {
+var nome = tutteLeRepo[i].name.toLowerCase();
+var desc = tutteLeRepo[i].description ? tutteLeRepo[i].description.toLowerCase() : "";
+if (nome.indexOf(testo) !== -1 || desc.indexOf(testo) !== -1) {
+filtrate.push(tutteLeRepo[i]);
+}
+}
+mostraRepo(filtrate);
+});
